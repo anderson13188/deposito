@@ -1,0 +1,61 @@
+package cuentas;
+
+public class CCuenta {
+
+
+    private String nombre;
+    private String cuenta;
+    private double saldo;
+    private double tipoInteres;
+
+    public CCuenta()
+    {
+    }
+
+    public CCuenta(String nom, String cue, double sal, double tipo)
+    {
+        this.nombre =nom;
+        this.cuenta=cue;
+        this.saldo=sal;
+        this.tipoInteres=tipo;
+    }
+// getters y setters
+    // Nombre
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    // Cuenta
+    public String getCuenta() { return cuenta; }
+    public void setCuenta(String cuenta) { this.cuenta = cuenta; }
+
+    // Saldo
+    public double getSaldo() { return saldo; }
+    // Setter privado: solo se modifica desde ingresar/retirar
+    private void setSaldo(double saldo) { this.saldo = saldo; }
+
+    // Tipo de interés
+    public double getTipoInteres() { return tipoInteres; }
+    public void setTipoInteres(double tipoInteres) { this.tipoInteres = tipoInteres; }
+
+
+    public double estado()
+    {
+        return saldo;
+    }
+
+    public void ingresar(double cantidad) throws Exception
+    {
+        if (cantidad<0)
+            throw new Exception("No se puede ingresar una cantidad negativa");
+        saldo = saldo + cantidad;
+    }
+
+    public void retirar(double cantidad) throws Exception
+    {
+        if (cantidad <= 0)
+            throw new Exception ("No se puede retirar una cantidad negativa");
+        if (estado()< cantidad)
+            throw new Exception ("No se hay suficiente saldo");
+        saldo = saldo - cantidad;
+    }
+}
